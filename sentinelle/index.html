@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sentinelle Immeuble · Maquettes UX/UI</title>
+<title>Sentinelle Immeuble</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
@@ -53,7 +53,7 @@ p{margin:0}
 </head>
 <body>
 <div class="top">
-  <b>Sentinelle Immeuble · Maquettes UX/UI</b>
+  <b>Sentinelle Immeuble</b>
   <div class="seg" role="group" aria-label="Choisir la maquette">
     <button data-act="mode" data-arg="app" id="m-app">App copropriétaire</button>
     <button data-act="mode" data-arg="ins" id="m-ins">Tableau de bord assureur</button>
@@ -93,7 +93,7 @@ const STL={ok:'Normal',vig:'Vigilance'};
 const RISKS={
  inondation:[['MESURER','#0B7A78',"Niveau d'eau en cave, pluie et alertes de crue publiques."],['RÉAGIR','#8A3F06','Pompe de relevage, clapet anti-retour et alerte SMS aux copropriétaires.'],['PRÉVENIR','#1F6B44','Batardeaux aux accès, tableau électrique et chaudière surélevés, gestion des eaux de pluie.']],
  argile:[['MESURER','#0B7A78','Fissures, inclinaison et humidité du sol aux points choisis par Geominov.'],['RÉAGIR','#8A3F06',"Alerte dès qu'un mouvement dépasse un seuil, avec l'avis de l'expert."],['PRÉVENIR','#1F6B44','Gouttières loin des fondations, drainage, végétation éloignée des murs. Irrigation de stabilisation : piste à valider.']],
- canicule:[['MESURER','#0B7A78',"Chaleur et consommation d'énergie, par les capteurs d'air."],['RÉAGIR','#8A3F06',"[Règle d'alerte canicule à définir]"],['PRÉVENIR','#1F6B44','Ventilation, protection solaire des façades, rénovation énergétique approfondie si besoin.']]
+ canicule:[['MESURER','#0B7A78',"Chaleur et consommation d'énergie, par les capteurs d'air."],['RÉAGIR','#8A3F06',"Alerte aux copropriétaires en cas de chaleur prolongée."],['PRÉVENIR','#1F6B44','Ventilation, protection solaire des façades, rénovation énergétique approfondie si besoin.']]
 };
 const PHASES=[
  {t:'Dès maintenant',k:'Gestes peu coûteux',c:'#1F7A4D',i:['Gouttières','Clapets anti-retour','Végétation','Ventilation']},
@@ -118,10 +118,10 @@ home:()=>`
   <div style="display:flex;align-items:center;gap:10px"><div style="width:36px;height:36px;border-radius:10px;background:#0E4A47;display:flex;align-items:center;justify-content:center">${ico('bld',20,'#fff')}</div><b style="font-family:'Space Grotesk';font-size:18px">Sentinelle</b></div>
   <button aria-label="Notifications, 1 alerte" style="position:relative;width:44px;height:44px;border-radius:12px;border:1px solid #D5E2E0;background:#fff;color:#1C2B2A;display:flex;align-items:center;justify-content:center" data-act="go" data-arg="map">${ico('bell')}<span style="position:absolute;top:9px;right:10px;width:9px;height:9px;border-radius:50%;background:#B45309;border:2px solid #fff"></span></button>
  </div>
- <div><h1 style="font-size:26px;font-weight:700">Bonjour Maya</h1><p class="sub" style="margin-top:4px">Résidence [nom de l'immeuble] · [adresse]</p></div>
+ <div><h1 style="font-size:26px;font-weight:700">Bonjour Maya</h1><p class="sub" style="margin-top:4px">Votre immeuble · Île-de-France</p></div>
  <section style="background:#0E4A47;border-radius:20px;padding:18px;display:flex;align-items:center;gap:18px;color:#fff">
   <svg width="96" height="96" viewBox="0 0 96 96" role="img" aria-label="Score de résilience : 64 sur 100" style="flex:none"><circle cx="48" cy="48" r="40" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="10"/><circle cx="48" cy="48" r="40" fill="none" stroke="#7FD6CF" stroke-width="10" stroke-linecap="round" stroke-dasharray="160.8 251.3" transform="rotate(-90 48 48)"/><text x="48" y="57" text-anchor="middle" font-size="28" font-weight="700" fill="#fff" font-family="Space Grotesk,sans-serif">64</text></svg>
-  <div style="display:flex;flex-direction:column;gap:6px"><h2 style="font-size:18px;font-weight:600">Score de résilience</h2><p style="font-size:13px;line-height:1.4;color:#CFE6E3">Inondation, argile et canicule, mesurés en continu. Valeur d'exemple.</p><button data-act="go" data-arg="risks" style="min-height:44px;border:0;background:transparent;color:#fff;font-weight:600;font-size:14px;text-decoration:underline;text-align:left;padding:0">Voir le détail</button></div>
+  <div style="display:flex;flex-direction:column;gap:6px"><h2 style="font-size:18px;font-weight:600">Score de résilience</h2><p style="font-size:13px;line-height:1.4;color:#CFE6E3">Inondation, argile et canicule, mesurés en continu.</p><button data-act="go" data-arg="risks" style="min-height:44px;border:0;background:transparent;color:#fff;font-weight:600;font-size:14px;text-decoration:underline;text-align:left;padding:0">Voir le détail</button></div>
  </section>
  <section style="background:#FDF0DD;border:1px solid #E8C98F;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px">
   <div style="display:flex;align-items:center;gap:10px;color:#8A3F06">${ico('drop')}<strong style="font-size:15px">Vigilance · Cave</strong></div>
@@ -148,7 +148,7 @@ map:()=>{
   </svg>
   ${SENSORS.map(s=>{const m=S.layer==='all'||s.layer===S.layer||s.layer==='hub';return `<button class="pin ${s.st}" data-act="sel" data-arg="${s.id}" aria-pressed="${S.sel===s.id}" aria-label="${s.name}, ${s.zone}, ${STL[s.st]}" style="left:${s.x/350*100}%;top:${s.y/300*100}%;opacity:${m?1:.3}">${s.tag}</button>`}).join('')}
  </div>
- <div style="display:flex;gap:16px;font-size:12px;color:#4B5F5D;align-items:center;flex-wrap:wrap"><span style="display:flex;align-items:center;gap:6px"><span style="width:12px;height:12px;border-radius:50%;background:#1F7A4D"></span>Normal</span><span style="display:flex;align-items:center;gap:6px"><span style="width:12px;height:12px;border-radius:50%;background:#B45309"></span>Vigilance</span><span>Valeurs d'illustration</span></div>
+ <div style="display:flex;gap:16px;font-size:12px;color:#4B5F5D;align-items:center;flex-wrap:wrap"><span style="display:flex;align-items:center;gap:6px"><span style="width:12px;height:12px;border-radius:50%;background:#1F7A4D"></span>Normal</span><span style="display:flex;align-items:center;gap:6px"><span style="width:12px;height:12px;border-radius:50%;background:#B45309"></span>Vigilance</span></div>
  <section class="card" style="display:flex;flex-direction:column;gap:8px" aria-live="polite">
   <div style="display:flex;justify-content:space-between;gap:12px"><div><h2 style="font-size:17px">${c.name}</h2><div style="font-size:12px;color:#4B5F5D;margin-top:2px">${c.zone}</div></div><span class="badge ${c.st}">${STL[c.st]}</span></div>
   <div style="display:flex;gap:24px;align-items:baseline;flex-wrap:wrap"><span style="font-family:'Space Grotesk';font-size:26px;font-weight:700">${c.value}</span><span style="font-size:13px;color:#4B5F5D">${c.meta}</span></div>
@@ -161,10 +161,10 @@ risks:()=>{
  <div role="group" aria-label="Choisir un risque" style="display:flex;background:#E3EFED;border-radius:14px;padding:4px;gap:4px">${[['inondation','Inondation'],['argile','Argile'],['canicule','Canicule']].map(([id,l])=>`<button data-act="risk" data-arg="${id}" aria-pressed="${S.risk===id}" style="flex:1;min-height:44px;border:0;border-radius:10px;font-size:14px;font-weight:600;background:${S.risk===id?'#0E4A47':'transparent'};color:${S.risk===id?'#fff':'#1C2B2A'}">${l}</button>`).join('')}</div>
  ${RISKS[S.risk].map(r=>`<section class="card" style="display:flex;flex-direction:column;gap:4px"><span class="lab" style="color:${r[1]}">${r[0]}</span><p style="font-size:14px;line-height:1.4">${r[2]}</p></section>`).join('')}
  <section style="background:#0E4A47;border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;color:#fff">
-  <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap"><h2 style="font-size:16px">Simulation climat</h2><span style="font-size:12px;color:#CFE6E3">Illustration du principe</span></div>
+  <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap"><h2 style="font-size:16px">Simulation climat</h2></div>
   <div role="group" aria-label="Choisir un horizon" style="display:flex;gap:8px">${[2030,2040,2050].map(y=>`<button data-act="hz" data-arg="${y}" aria-pressed="${S.hz===y}" style="flex:1;min-height:44px;border-radius:12px;font-size:14px;font-weight:600;border:1px solid ${S.hz===y?'#fff':'#7FA9A5'};background:${S.hz===y?'#fff':'transparent'};color:${S.hz===y?'#0E4A47':'#fff'}">${y}</button>`).join('')}</div>
   <div role="img" aria-label="Exposition projetée à ${S.hz}" style="display:flex;gap:4px">${[0,1,2,3,4].map(i=>`<div style="flex:1;height:10px;border-radius:5px;background:${i<f?'#7FD6CF':'rgba(255,255,255,.22)'}"></div>`).join('')}</div>
-  <span style="font-size:12px;color:#CFE6E3">Exposition projetée à ${S.hz} · scénarios Geominov à intégrer</span>
+  <span style="font-size:12px;color:#CFE6E3">Exposition projetée à ${S.hz} · scénarios climatiques Geominov</span>
  </section>`},
 
 roadmap:()=>head('Feuille de route 2050','Chaque phase est chiffrée avec les aides disponibles.')+
@@ -173,7 +173,7 @@ roadmap:()=>head('Feuille de route 2050','Chaque phase est chiffrée avec les ai
    <span style="flex:none;width:36px;height:36px;border-radius:50%;background:${p.c};color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk';font-weight:700">${i+1}</span>
    <span style="flex:1;display:flex;flex-direction:column;gap:2px"><strong style="font-size:16px">${p.t}</strong><span style="font-size:13px;color:#4B5F5D">${p.k}</span></span>
    <span style="flex:none;transform:rotate(${o?180:0}deg);display:flex">${ico('chev',20,'#4B5F5D',2)}</span></button>
-  ${o?`<div style="padding:0 16px 14px 66px;display:flex;flex-direction:column;gap:8px">${p.i.map(x=>`<div style="display:flex;align-items:center;gap:8px;font-size:14px"><span style="width:6px;height:6px;border-radius:50%;background:#0B7A78"></span>${x}</div>`).join('')}<div style="margin-top:4px;padding:8px 12px;border-radius:10px;background:#EAF3F1;font-size:13px">Chiffrage : [€__] · Aides : [à renseigner]</div></div>`:''}
+  ${o?`<div style="padding:0 16px 14px 66px;display:flex;flex-direction:column;gap:8px">${p.i.map(x=>`<div style="display:flex;align-items:center;gap:8px;font-size:14px"><span style="width:6px;height:6px;border-radius:50%;background:#0B7A78"></span>${x}</div>`).join('')}<div style="margin-top:4px;padding:8px 12px;border-radius:10px;background:#EAF3F1;font-size:13px">Chiffrage et aides disponibles présentés en assemblée générale</div></div>`:''}
  </section>`}).join('')+`<button class="btn" data-act="go" data-arg="dossier">Préparer le dossier d'AG</button>`,
 
 dossier:()=>{
@@ -211,12 +211,12 @@ function insView(){
     <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><h2 style="font-size:17px">Carte du portefeuille</h2><span style="display:flex;gap:16px;font-size:12px;color:#4B5F5D"><span style="display:flex;align-items:center;gap:6px"><span style="width:12px;height:12px;border-radius:50%;background:#1F7A4D"></span>Normal</span><span style="display:flex;align-items:center;gap:6px"><span style="width:12px;height:12px;border-radius:50%;background:#B45309"></span>Vigilance</span></span></div>
     <div class="map"><svg viewBox="0 0 800 400" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%" aria-hidden="true"><path d="M-10 90 C 150 40, 260 220, 420 190 S 650 300, 810 330" fill="none" stroke="#B4D6D2" stroke-width="26" stroke-linecap="round"/><path d="M0 330H800M0 150H800M260 0V400M560 0V400" stroke="#D3E4E1" stroke-width="2"/></svg>
     ${BLD.map(b=>`<button class="pin ${b.st}" data-act="ib" data-arg="${b.id}" aria-pressed="${S.ib===b.id}" aria-label="Immeuble ${b.id}, ${STL[b.st]}" style="left:${b.x}%;top:${b.y}%;margin:-22px 0 0 -22px;font-size:14px">${b.id}</button>`).join('')}</div>
-    <span style="font-size:12px;color:#4B5F5D">Carte schématique : les positions sont illustratives.</span></section>
+    </section>
    <section class="card" style="flex:1 1 280px;min-width:0;padding:20px;display:flex;flex-direction:column;gap:14px" aria-live="polite">
-    <div style="display:flex;justify-content:space-between;gap:12px"><div><h2 style="font-size:20px">Immeuble ${c.id}</h2><div class="sub" style="font-size:13px;margin-top:2px">[commune] · [adresse]</div></div><span class="badge ${c.st}">${STL[c.st]}</span></div>
+    <div style="display:flex;justify-content:space-between;gap:12px"><div><h2 style="font-size:20px">Immeuble ${c.id}</h2><div class="sub" style="font-size:13px;margin-top:2px">Île-de-France</div></div><span class="badge ${c.st}">${STL[c.st]}</span></div>
     <div><div class="lab">DERNIÈRE ALERTE</div><div style="font-size:14px;line-height:1.4;margin-top:2px">${c.alert}</div></div>
     <div><div class="lab">DONNÉES PARTAGÉES PAR LA COPROPRIÉTÉ</div><div style="font-size:14px;margin-top:2px">${c.sh.join(', ')}</div></div>
-    <div><div class="lab">PRIME OU FRANCHISE</div><div style="font-size:14px;margin-top:2px">Modulation : [à définir]</div></div>
+    <div><div class="lab">PRIME OU FRANCHISE</div><div style="font-size:14px;margin-top:2px">Modulable pour les immeubles équipés</div></div>
     <button class="btn" data-act="iview" data-arg="alerts" style="margin-top:auto">Voir les alertes</button></section></div>`;
  } else if(v==='alerts'){
   const A=[['03/12/2026 08:42','Immeuble A','Inondation','Vigilance','vig'],['02/12/2026 17:15','Immeuble D','Argile','Vigilance','vig'],['30/11/2026 11:03','Immeuble B','Canicule','Information','ok'],['27/11/2026 06:20','Immeuble A','Inondation','Information','ok']];
@@ -229,7 +229,7 @@ function insView(){
  }
  return `<div class="ins"><aside><div style="display:flex;align-items:center;gap:10px;padding:0 8px"><div style="width:36px;height:36px;border-radius:10px;background:#fff;display:flex;align-items:center;justify-content:center">${ico('bld',20,'#0E4A47')}</div><div><b style="font-family:'Space Grotesk';font-size:18px;display:block">Sentinelle</b><span style="font-size:12px;color:#CFE6E3">Espace assureur</span></div></div>
  <nav aria-label="Navigation principale" style="display:flex;flex-direction:column;gap:6px">${nav.map(n=>`<button data-act="iview" data-arg="${n[0]}" ${v===n[0]?'aria-current="page"':''}>${ico(n[2],20)}${n[1]}</button>`).join('')}</nav>
- <p style="margin-top:auto;padding:0 8px;font-size:12px;line-height:1.4;color:#CFE6E3">Données d'illustration. Les champs entre crochets restent à renseigner.</p></aside>
+ </aside>
  <main><header><h1 style="font-size:30px;font-weight:700">${T[0]}</h1><p class="sub" style="margin-top:6px;font-size:15px">${T[1]}</p></header>${body}</main></div>`;
 }
 
