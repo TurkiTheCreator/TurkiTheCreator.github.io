@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sentinelle Immeuble · Maquettes UX/UI</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#E3EFED;font-family:Inter,system-ui,sans-serif;color:#1C2B2A}
+button{font:inherit;cursor:pointer}
+h1,h2,h3{font-family:'Space Grotesk',sans-serif;margin:0}
+p{margin:0}
+:focus-visible{outline:3px solid #1C2B2A;outline-offset:2px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 20px;background:#0E4A47;color:#fff}
+.top b{font-family:'Space Grotesk',sans-serif;font-size:18px}
+.seg{display:flex;gap:4px;background:rgba(255,255,255,.14);padding:4px;border-radius:14px}
+.seg button{min-height:44px;padding:0 16px;border:0;border-radius:10px;background:transparent;color:#fff;font-weight:600;font-size:14px}
+.seg button[aria-pressed=true]{background:#fff;color:#0E4A47}
+.stage{display:flex;justify-content:center;padding:24px 12px}
+.phone{width:390px;max-width:100%;height:min(844px,calc(100dvh - 120px));min-height:640px;background:#F3F7F6;border-radius:28px;border:1px solid #BFD3D0;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 10px 40px rgba(14,74,71,.18)}
+.scr{flex:1;min-height:0;overflow:auto;padding:16px 20px;display:flex;flex-direction:column;gap:14px}
+.tabs{display:flex;flex:none;height:68px;background:#fff;border-top:1px solid #D5E2E0}
+.tabs button{flex:1;border:0;border-top:3px solid transparent;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:11px;font-weight:600;color:#4B5F5D}
+.tabs button[aria-current=page]{color:#0B7A78;border-top-color:#0B7A78}
+.card{background:#fff;border:1px solid #D5E2E0;border-radius:16px;padding:14px 16px}
+.sub{font-size:14px;color:#4B5F5D}
+.btn{min-height:46px;border:0;border-radius:12px;background:#0E4A47;color:#fff;font-size:15px;font-weight:600;width:100%;padding:0 16px}
+.chip{min-height:44px;padding:0 16px;border-radius:22px;font-size:14px;font-weight:600;border:1px solid #D5E2E0;background:#fff;color:#1C2B2A}
+.chip[aria-pressed=true]{background:#0E4A47;color:#fff;border-color:#0E4A47}
+.badge{flex:none;padding:4px 10px;border-radius:12px;font-size:12px;font-weight:700}
+.ok{background:#DDF0E6;color:#1F6B44}.vig{background:#FDF0DD;color:#8A3F06}
+.pin{position:absolute;width:44px;height:44px;border-radius:50%;border:3px solid #fff;color:#fff;font-size:11px;font-weight:700;padding:0}
+.pin.ok{background:#1F7A4D;color:#fff}.pin.vig{background:#B45309;color:#fff}
+.pin[aria-pressed=true]{box-shadow:0 0 0 3px #1C2B2A}
+.lab{font-size:12px;font-weight:700;letter-spacing:.08em;color:#4B5F5D}
+.sw{position:relative;width:52px;height:32px;border-radius:16px;border:0;padding:0;background:#667A78;flex:none}
+.sw[aria-checked=true]{background:#0B7A78}
+.sw i{position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .15s}
+.sw[aria-checked=true] i{left:24px}
+.ins{display:flex;flex-wrap:wrap;min-height:calc(100dvh - 72px);background:#F3F7F6}
+.ins aside{flex:1 0 240px;max-width:100%;background:#0E4A47;color:#fff;padding:24px 16px;display:flex;flex-direction:column;gap:24px}
+.ins aside button{display:flex;align-items:center;gap:12px;min-height:48px;padding:0 12px;border:0;border-radius:12px;background:transparent;color:#fff;font-size:15px;font-weight:600;text-align:left;width:100%}
+.ins aside button[aria-current=page]{background:#fff;color:#0E4A47}
+.ins main{flex:999 1 560px;min-width:0;padding:32px;display:flex;flex-direction:column;gap:24px}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.grid{display:flex;flex-wrap:wrap;gap:16px}
+.map{position:relative;height:400px;border-radius:12px;background:#E3EFED;overflow:hidden}
+.rowg{display:grid;gap:12px;align-items:center;padding:14px 12px;border-bottom:1px solid #E3EFED;font-size:14px}
+.hide{display:none}
+@media(max-width:640px){.ins main{padding:20px}.kpis{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="top">
+  <b>Sentinelle Immeuble · Maquettes UX/UI</b>
+  <div class="seg" role="group" aria-label="Choisir la maquette">
+    <button data-act="mode" data-arg="app" id="m-app">App copropriétaire</button>
+    <button data-act="mode" data-arg="ins" id="m-ins">Tableau de bord assureur</button>
+  </div>
+</div>
+<div id="root"></div>
+
+<script>
+const IC = {
+  home:'M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z',
+  map:'M9 4L3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14',
+  drop:'M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z',
+  flag:'M5 21V4M5 4h11l-2 4 2 4H5',
+  file:'M6 3h8l5 5v13H6zM14 3v5h5M9 13h7M9 17h7',
+  bell:'M6 17V11a6 6 0 0 1 12 0v6l2 2H4zM10 21h4',
+  shield:'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4',
+  layers:'M12 3l9 5-9 5-9-5zM3 13l9 5 9-5',
+  sun:'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2',
+  check:'M5 12l5 5 9-10',
+  chev:'M6 9l6 6 6-6',
+  bld:'M5 21V5l7-2 7 2v16M9 9h2M13 9h2M9 13h2M13 13h2M10 21v-4h4v4'
+};
+const ico=(k,s=22,c='currentColor',w=1.8)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${IC[k]}"/></svg>`;
+
+const S = { mode:'app', screen:'home', layer:'all', sel:'s1', risk:'inondation', hz:2030, open:0,
+  share:{alertes:true,mesures:false,travaux:false}, iview:'portfolio', ib:'A' };
+
+const SENSORS=[
+ {id:'s1',tag:'Eau',layer:'eau',x:120,y:240,name:"Niveau d'eau",zone:'Cave',st:'vig',value:'12 cm',meta:"Seuil d'alerte : 30 cm",note:"Le niveau monte. La pompe de relevage se déclenche seule au seuil et les copropriétaires reçoivent un SMS."},
+ {id:'s6',tag:'Pompe',layer:'eau',x:190,y:232,name:'Pompe de relevage',zone:'Cave · actionneur',st:'ok',value:'En veille',meta:'Test automatique : OK',note:'Elle réagit même sans connexion internet.'},
+ {id:'s5',tag:'Hub',layer:'hub',x:150,y:150,name:'Boîtier central',zone:'RDC · local technique',st:'ok',value:'En ligne',meta:'LoRa ou 4G · batterie solaire',note:'Pose en une heure, sans travaux. Il relaie les mesures vers le jumeau numérique.'},
+ {id:'s2',tag:'Sol',layer:'sol',x:40,y:172,name:'Fissures et inclinaison',zone:'Façade nord · fondations',st:'ok',value:'Stable',meta:'Seuils réglés avec Geominov',note:"Une alerte part dès qu'un mouvement dépasse le seuil, avec l'avis de l'expert."},
+ {id:'s3',tag:'Sol',layer:'sol',x:280,y:196,name:'Humidité du sol',zone:'Jardin',st:'ok',value:'38 %',meta:'Mesure toutes les heures',note:'Suivi du retrait et du gonflement des argiles autour du bâtiment.'},
+ {id:'s4',tag:'Air',layer:'air',x:148,y:6,name:'Température',zone:'Toit',st:'ok',value:'27 °C',meta:'Suivi canicule',note:"Mesure de la chaleur pour objectiver l'inconfort et la consommation d'énergie."}
+];
+const STL={ok:'Normal',vig:'Vigilance'};
+const RISKS={
+ inondation:[['MESURER','#0B7A78',"Niveau d'eau en cave, pluie et alertes de crue publiques."],['RÉAGIR','#8A3F06','Pompe de relevage, clapet anti-retour et alerte SMS aux copropriétaires.'],['PRÉVENIR','#1F6B44','Batardeaux aux accès, tableau électrique et chaudière surélevés, gestion des eaux de pluie.']],
+ argile:[['MESURER','#0B7A78','Fissures, inclinaison et humidité du sol aux points choisis par Geominov.'],['RÉAGIR','#8A3F06',"Alerte dès qu'un mouvement dépasse un seuil, avec l'avis de l'expert."],['PRÉVENIR','#1F6B44','Gouttières loin des fondations, drainage, végétation éloignée des murs. Irrigation de stabilisation : piste à valider.']],
+ canicule:[['MESURER','#0B7A78',"Chaleur et consommation d'énergie, par les capteurs d'air."],['RÉAGIR','#8A3F06',"[Règle d'alerte canicule à définir]"],['PRÉVENIR','#1F6B44','Ventilation, protection solaire des façades, rénovation énergétique approfondie si besoin.']]
+};
+const PHASES=[
+ {t:'Dès maintenant',k:'Gestes peu coûteux',c:'#1F7A4D',i:['Gouttières','Clapets anti-retour','Végétation','Ventilation']},
+ {t:'Quand un seuil est atteint',k:'Travaux intermédiaires',c:'#B45309',i:['Drainage','Batardeaux','Protection solaire des façades']},
+ {t:'Si la dégradation se confirme',k:'Travaux lourds',c:'#0E4A47',i:['Reprise de fondations','Rénovation énergétique approfondie']}
+];
+const BLD=[
+ {id:'A',x:28,y:36,st:'vig',alert:"Inondation · niveau d'eau en hausse en cave (03/12/2026 08:42)",sh:['Alertes']},
+ {id:'B',x:52,y:52,st:'ok',alert:'Aucune alerte ouverte',sh:['Alertes','Mesures']},
+ {id:'C',x:70,y:28,st:'ok',alert:'Aucune alerte ouverte',sh:['Alertes']},
+ {id:'D',x:40,y:74,st:'vig',alert:"Argile · mouvement proche du seuil, avis de l'expert demandé (02/12/2026 17:15)",sh:['Alertes','Mesures','Feuille de route']},
+ {id:'E',x:82,y:66,st:'ok',alert:'Aucune alerte ouverte',sh:['Alertes']},
+ {id:'F',x:14,y:70,st:'ok',alert:'Aucune alerte ouverte',sh:['Alertes']}
+];
+
+/* ---------- écrans mobile ---------- */
+const head=(t,s)=>`<div><h1 style="font-size:24px;font-weight:700">${t}</h1><p class="sub" style="margin-top:4px">${s}</p></div>`;
+
+const SCREENS={
+home:()=>`
+ <div style="display:flex;align-items:center;justify-content:space-between">
+  <div style="display:flex;align-items:center;gap:10px"><div style="width:36px;height:36px;border-radius:10px;background:#0E4A47;display:flex;align-items:center;justify-content:center">${ico('bld',20,'#fff')}</div><b style="font-family:'Space Grotesk';font-size:18px">Sentinelle</b></div>
+  <button aria-label="Notifications, 1 alerte" style="position:relative;width:44px;height:44px;border-radius:12px;border:1px solid #D5E2E0;background:#fff;color:#1C2B2A;display:flex;align-items:center;justify-content:center" data-act="go" data-arg="map">${ico('bell')}<span style="position:absolute;top:9px;right:10px;width:9px;height:9px;border-radius:50%;background:#B45309;border:2px solid #fff"></span></button>
+ </div>
+ <div><h1 style="font-size:26px;font-weight:700">Bonjour Maya</h1><p class="sub" style="margin-top:4px">Résidence [nom de l'immeuble] · [adresse]</p></div>
+ <section style="background:#0E4A47;border-radius:20px;padding:18px;display:flex;align-items:center;gap:18px;color:#fff">
+  <svg width="96" height="96" viewBox="0 0 96 96" role="img" aria-label="Score de résilience : 64 sur 100" style="flex:none"><circle cx="48" cy="48" r="40" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="10"/><circle cx="48" cy="48" r="40" fill="none" stroke="#7FD6CF" stroke-width="10" stroke-linecap="round" stroke-dasharray="160.8 251.3" transform="rotate(-90 48 48)"/><text x="48" y="57" text-anchor="middle" font-size="28" font-weight="700" fill="#fff" font-family="Space Grotesk,sans-serif">64</text></svg>
+  <div style="display:flex;flex-direction:column;gap:6px"><h2 style="font-size:18px;font-weight:600">Score de résilience</h2><p style="font-size:13px;line-height:1.4;color:#CFE6E3">Inondation, argile et canicule, mesurés en continu. Valeur d'exemple.</p><button data-act="go" data-arg="risks" style="min-height:44px;border:0;background:transparent;color:#fff;font-weight:600;font-size:14px;text-decoration:underline;text-align:left;padding:0">Voir le détail</button></div>
+ </section>
+ <section style="background:#FDF0DD;border:1px solid #E8C98F;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px">
+  <div style="display:flex;align-items:center;gap:10px;color:#8A3F06">${ico('drop')}<strong style="font-size:15px">Vigilance · Cave</strong></div>
+  <p style="font-size:14px;line-height:1.45;color:#3A2A14">Le niveau d'eau monte dans la cave. La pompe de relevage est en veille et les copropriétaires reçoivent une alerte SMS.</p>
+  <button class="btn" style="background:#1C2B2A" data-act="go" data-arg="map">Voir sur la carte</button>
+ </section>
+ <section style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px">
+  ${[['drop','Inondation','Vigilance','#8A3F06','inondation'],['layers','Argile','Stable','#1F6B44','argile'],['sun','Canicule','Stable','#1F6B44','canicule']].map(r=>`<button class="card" data-act="risk" data-arg="${r[4]}" style="padding:12px;display:flex;flex-direction:column;gap:8px;align-items:flex-start;text-align:left;color:#1C2B2A">${ico(r[0],22,'#0B7A78')}<strong style="font-size:14px">${r[1]}</strong><span style="font-size:12px;font-weight:600;color:${r[3]}">${r[2]}</span></button>`).join('')}
+ </section>`,
+
+map:()=>{
+ const c=SENSORS.find(s=>s.id===S.sel);
+ return head("Carte de l'immeuble",'Touchez un capteur pour voir sa mesure.')+`
+ <div style="display:flex;gap:8px;flex-wrap:wrap" role="group" aria-label="Filtrer par type de capteur">${[['all','Tous'],['eau','Eau'],['sol','Sol'],['air','Air']].map(([id,l])=>`<button class="chip" data-act="layer" data-arg="${id}" aria-pressed="${S.layer===id}">${l}</button>`).join('')}</div>
+ <div style="position:relative;width:100%;max-width:350px;aspect-ratio:350/300;border-radius:16px;background:#E3EFED;overflow:hidden;flex:none;align-self:center">
+  <svg viewBox="0 0 350 300" style="position:absolute;inset:0;width:100%;height:100%" aria-hidden="true">
+   <rect x="0" y="190" width="350" height="110" fill="#D8CFBC"/><rect x="0" y="190" width="350" height="6" fill="#C2B79F"/>
+   <path d="M10 230h40M290 250h40M20 275h60M260 280h70" stroke="#C2B79F" stroke-width="2" stroke-linecap="round"/>
+   <rect x="70" y="190" width="180" height="82" fill="#EEF4F3" stroke="#1C2B2A" stroke-width="2"/><rect x="71" y="254" width="178" height="17" fill="#7CC4C0" opacity=".85"/>
+   <rect x="70" y="40" width="180" height="150" fill="#fff" stroke="#1C2B2A" stroke-width="2"/><rect x="62" y="30" width="196" height="10" rx="2" fill="#1C2B2A"/>
+   <path d="M70 77h180M70 114h180M70 152h180" stroke="#1C2B2A" stroke-width="1.5"/>
+   <g fill="#BFD9D5"><rect x="88" y="50" width="22" height="18"/><rect x="132" y="50" width="22" height="18"/><rect x="176" y="50" width="22" height="18"/><rect x="220" y="50" width="16" height="18"/><rect x="88" y="87" width="22" height="18"/><rect x="132" y="87" width="22" height="18"/><rect x="176" y="87" width="22" height="18"/><rect x="220" y="87" width="16" height="18"/><rect x="88" y="124" width="22" height="18"/><rect x="132" y="124" width="22" height="18"/><rect x="176" y="124" width="22" height="18"/><rect x="220" y="124" width="16" height="18"/><rect x="204" y="160" width="26" height="30"/></g>
+   <g font-family="Inter,sans-serif" font-size="11" font-weight="600" fill="#4B5F5D"><text x="256" y="62">Toit</text><text x="256" y="176">RDC</text><text x="256" y="225">Cave</text><text x="8" y="215">Sol</text></g>
+  </svg>
+  ${SENSORS.map(s=>{const m=S.layer==='all'||s.layer===S.layer||s.layer==='hub';return `<button class="pin ${s.st}" data-act="sel" data-arg="${s.id}" aria-pressed="${S.sel===s.id}" aria-label="${s.name}, ${s.zone}, ${STL[s.st]}" style="left:${s.x/350*100}%;top:${s.y/300*100}%;opacity:${m?1:.3}">${s.tag}</button>`}).join('')}
+ </div>
+ <div style="display:flex;gap:16px;font-size:12px;color:#4B5F5D;align-items:center;flex-wrap:wrap"><span style="display:flex;align-items:center;gap:6px"><span style="width:12px;height:12px;border-radius:50%;background:#1F7A4D"></span>Normal</span><span style="display:flex;align-items:center;gap:6px"><span style="width:12px;height:12px;border-radius:50%;background:#B45309"></span>Vigilance</span><span>Valeurs d'illustration</span></div>
+ <section class="card" style="display:flex;flex-direction:column;gap:8px" aria-live="polite">
+  <div style="display:flex;justify-content:space-between;gap:12px"><div><h2 style="font-size:17px">${c.name}</h2><div style="font-size:12px;color:#4B5F5D;margin-top:2px">${c.zone}</div></div><span class="badge ${c.st}">${STL[c.st]}</span></div>
+  <div style="display:flex;gap:24px;align-items:baseline;flex-wrap:wrap"><span style="font-family:'Space Grotesk';font-size:26px;font-weight:700">${c.value}</span><span style="font-size:13px;color:#4B5F5D">${c.meta}</span></div>
+  <p style="font-size:13px;line-height:1.4">${c.note}</p>
+ </section>`},
+
+risks:()=>{
+ const f={2030:2,2040:3,2050:4}[S.hz];
+ return head('Risques','Trois niveaux de réponse pour chaque aléa.')+`
+ <div role="group" aria-label="Choisir un risque" style="display:flex;background:#E3EFED;border-radius:14px;padding:4px;gap:4px">${[['inondation','Inondation'],['argile','Argile'],['canicule','Canicule']].map(([id,l])=>`<button data-act="risk" data-arg="${id}" aria-pressed="${S.risk===id}" style="flex:1;min-height:44px;border:0;border-radius:10px;font-size:14px;font-weight:600;background:${S.risk===id?'#0E4A47':'transparent'};color:${S.risk===id?'#fff':'#1C2B2A'}">${l}</button>`).join('')}</div>
+ ${RISKS[S.risk].map(r=>`<section class="card" style="display:flex;flex-direction:column;gap:4px"><span class="lab" style="color:${r[1]}">${r[0]}</span><p style="font-size:14px;line-height:1.4">${r[2]}</p></section>`).join('')}
+ <section style="background:#0E4A47;border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;color:#fff">
+  <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap"><h2 style="font-size:16px">Simulation climat</h2><span style="font-size:12px;color:#CFE6E3">Illustration du principe</span></div>
+  <div role="group" aria-label="Choisir un horizon" style="display:flex;gap:8px">${[2030,2040,2050].map(y=>`<button data-act="hz" data-arg="${y}" aria-pressed="${S.hz===y}" style="flex:1;min-height:44px;border-radius:12px;font-size:14px;font-weight:600;border:1px solid ${S.hz===y?'#fff':'#7FA9A5'};background:${S.hz===y?'#fff':'transparent'};color:${S.hz===y?'#0E4A47':'#fff'}">${y}</button>`).join('')}</div>
+  <div role="img" aria-label="Exposition projetée à ${S.hz}" style="display:flex;gap:4px">${[0,1,2,3,4].map(i=>`<div style="flex:1;height:10px;border-radius:5px;background:${i<f?'#7FD6CF':'rgba(255,255,255,.22)'}"></div>`).join('')}</div>
+  <span style="font-size:12px;color:#CFE6E3">Exposition projetée à ${S.hz} · scénarios Geominov à intégrer</span>
+ </section>`},
+
+roadmap:()=>head('Feuille de route 2050','Chaque phase est chiffrée avec les aides disponibles.')+
+ PHASES.map((p,i)=>{const o=S.open===i;return `<section class="card" style="padding:0;overflow:hidden">
+  <button data-act="open" data-arg="${i}" aria-expanded="${o}" style="width:100%;min-height:72px;display:flex;align-items:center;gap:14px;padding:12px 16px;border:0;background:transparent;text-align:left;color:#1C2B2A">
+   <span style="flex:none;width:36px;height:36px;border-radius:50%;background:${p.c};color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk';font-weight:700">${i+1}</span>
+   <span style="flex:1;display:flex;flex-direction:column;gap:2px"><strong style="font-size:16px">${p.t}</strong><span style="font-size:13px;color:#4B5F5D">${p.k}</span></span>
+   <span style="flex:none;transform:rotate(${o?180:0}deg);display:flex">${ico('chev',20,'#4B5F5D',2)}</span></button>
+  ${o?`<div style="padding:0 16px 14px 66px;display:flex;flex-direction:column;gap:8px">${p.i.map(x=>`<div style="display:flex;align-items:center;gap:8px;font-size:14px"><span style="width:6px;height:6px;border-radius:50%;background:#0B7A78"></span>${x}</div>`).join('')}<div style="margin-top:4px;padding:8px 12px;border-radius:10px;background:#EAF3F1;font-size:13px">Chiffrage : [€__] · Aides : [à renseigner]</div></div>`:''}
+ </section>`}).join('')+`<button class="btn" data-act="go" data-arg="dossier">Préparer le dossier d'AG</button>`,
+
+dossier:()=>{
+ const defs=[['alertes','Alertes'],['mesures','Mesures des capteurs'],['travaux','Feuille de route et travaux']];
+ const n=defs.filter(d=>S.share[d[0]]).length;
+ return head('Dossier et partage',"Convaincre en assemblée, décider ce qui est partagé.")+`
+ <section class="card" style="display:flex;flex-direction:column;gap:10px"><h2 style="font-size:17px">Dossier d'assemblée générale</h2>
+  ${['Score de résilience','Travaux priorisés et chiffrés','Mesures datées des capteurs'].map(t=>`<div style="display:flex;align-items:center;gap:10px;font-size:14px">${ico('check',20,'#1F7A4D',2.2)}${t}</div>`).join('')}
+  <button class="btn">Exporter le dossier (PDF)</button></section>
+ <section class="card" style="display:flex;flex-direction:column;gap:6px"><h2 style="font-size:17px">Partage avec l'assureur</h2>
+  <p style="font-size:13px;line-height:1.4;color:#4B5F5D">La copropriété décide ce que l'assureur voit, dans le respect du RGPD.</p>
+  ${defs.map(([id,l])=>`<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;border-top:1px solid #E3EFED"><span style="font-size:14px;font-weight:500">${l}</span><button class="sw" role="switch" data-act="share" data-arg="${id}" aria-checked="${S.share[id]}" aria-label="${l} : ${S.share[id]?'partagé':'non partagé'}"><i></i></button></div>`).join('')}
+  <span style="font-size:13px;font-weight:600;color:#0B7A78">${n===0?"Rien n'est partagé avec l'assureur":n+(n>1?' données partagées':' donnée partagée')+" avec l'assureur"}</span></section>
+ <section style="background:#EAF3F1;border-radius:16px;padding:12px 16px;display:flex;gap:12px;align-items:flex-start"><span style="flex:none">${ico('shield',22,'#0E4A47')}</span><p style="font-size:13px;line-height:1.4">Règle prévue au contrat : les données ne servent pas à augmenter les primes.</p></section>`}
+};
+
+const TABS=[['home','Accueil','home'],['map','Carte','map'],['risks','Risques','drop'],['roadmap','Travaux','flag'],['dossier','Dossier','file']];
+
+function appView(){
+ return `<div class="stage"><div class="phone"><div class="scr" id="scr">${SCREENS[S.screen]()}</div>
+ <nav class="tabs" aria-label="Navigation principale">${TABS.map(t=>`<button data-act="go" data-arg="${t[0]}" ${S.screen===t[0]?'aria-current="page"':''}>${ico(t[2])}${t[1]}</button>`).join('')}</nav></div></div>`;
+}
+
+/* ---------- tableau de bord assureur ---------- */
+function insView(){
+ const v=S.iview, c=BLD.find(b=>b.id===S.ib);
+ const T={portfolio:['Portefeuille','Les immeubles équipés, avec leur état en temps réel.'],alerts:['Alertes','Alertes avant sinistre, avec des preuves datées.'],consent:['Consentements','Chaque copropriété décide ce que vous voyez, dans le respect du RGPD.']}[v];
+ const nav=[['portfolio','Portefeuille','map'],['alerts','Alertes','bell'],['consent','Consentements','shield']];
+ let body='';
+ if(v==='portfolio'){
+  const kp=[['Immeubles équipés',BLD.length],['Alertes ouvertes',BLD.filter(b=>b.st!=='ok').length],['Partagent leurs mesures',BLD.filter(b=>b.sh.includes('Mesures')).length]];
+  body=`<div class="kpis">${kp.map(k=>`<div class="card" style="padding:16px 20px"><div class="sub" style="font-size:13px">${k[0]}</div><div style="font-family:'Space Grotesk';font-size:32px;font-weight:700">${k[1]}</div></div>`).join('')}</div>
+  <div class="grid">
+   <section class="card" style="flex:2 1 480px;min-width:0;display:flex;flex-direction:column;gap:10px">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><h2 style="font-size:17px">Carte du portefeuille</h2><span style="display:flex;gap:16px;font-size:12px;color:#4B5F5D"><span style="display:flex;align-items:center;gap:6px"><span style="width:12px;height:12px;border-radius:50%;background:#1F7A4D"></span>Normal</span><span style="display:flex;align-items:center;gap:6px"><span style="width:12px;height:12px;border-radius:50%;background:#B45309"></span>Vigilance</span></span></div>
+    <div class="map"><svg viewBox="0 0 800 400" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%" aria-hidden="true"><path d="M-10 90 C 150 40, 260 220, 420 190 S 650 300, 810 330" fill="none" stroke="#B4D6D2" stroke-width="26" stroke-linecap="round"/><path d="M0 330H800M0 150H800M260 0V400M560 0V400" stroke="#D3E4E1" stroke-width="2"/></svg>
+    ${BLD.map(b=>`<button class="pin ${b.st}" data-act="ib" data-arg="${b.id}" aria-pressed="${S.ib===b.id}" aria-label="Immeuble ${b.id}, ${STL[b.st]}" style="left:${b.x}%;top:${b.y}%;margin:-22px 0 0 -22px;font-size:14px">${b.id}</button>`).join('')}</div>
+    <span style="font-size:12px;color:#4B5F5D">Carte schématique : les positions sont illustratives.</span></section>
+   <section class="card" style="flex:1 1 280px;min-width:0;padding:20px;display:flex;flex-direction:column;gap:14px" aria-live="polite">
+    <div style="display:flex;justify-content:space-between;gap:12px"><div><h2 style="font-size:20px">Immeuble ${c.id}</h2><div class="sub" style="font-size:13px;margin-top:2px">[commune] · [adresse]</div></div><span class="badge ${c.st}">${STL[c.st]}</span></div>
+    <div><div class="lab">DERNIÈRE ALERTE</div><div style="font-size:14px;line-height:1.4;margin-top:2px">${c.alert}</div></div>
+    <div><div class="lab">DONNÉES PARTAGÉES PAR LA COPROPRIÉTÉ</div><div style="font-size:14px;margin-top:2px">${c.sh.join(', ')}</div></div>
+    <div><div class="lab">PRIME OU FRANCHISE</div><div style="font-size:14px;margin-top:2px">Modulation : [à définir]</div></div>
+    <button class="btn" data-act="iview" data-arg="alerts" style="margin-top:auto">Voir les alertes</button></section></div>`;
+ } else if(v==='alerts'){
+  const A=[['03/12/2026 08:42','Immeuble A','Inondation','Vigilance','vig'],['02/12/2026 17:15','Immeuble D','Argile','Vigilance','vig'],['30/11/2026 11:03','Immeuble B','Canicule','Information','ok'],['27/11/2026 06:20','Immeuble A','Inondation','Information','ok']];
+  const g='grid-template-columns:1.2fr 1fr 1fr 1fr 1.6fr';
+  body=`<section class="card" style="padding:8px 16px;overflow-x:auto"><div style="min-width:640px"><div class="rowg" style="${g};font-size:12px;font-weight:600;color:#4B5F5D;padding:10px 12px;border-bottom:1px solid #D5E2E0"><span>Date et heure</span><span>Immeuble</span><span>Aléa</span><span>Niveau</span><span>Preuve</span></div>${A.map(a=>`<div class="rowg" style="${g}"><span>${a[0]}</span><span>${a[1]}</span><span>${a[2]}</span><span><span class="badge ${a[4]}">${a[3]}</span></span><span>Mesure datée et horodatée</span></div>`).join('')}</div></section>`;
+ } else {
+  const g='grid-template-columns:repeat(4,minmax(0,1fr))', yn=(b,k)=>b.sh.includes(k)?'Partagé':'Non partagé';
+  body=`<section class="card" style="padding:8px 16px;overflow-x:auto"><div style="min-width:560px"><div class="rowg" style="${g};font-size:12px;font-weight:600;color:#4B5F5D;padding:10px 12px;border-bottom:1px solid #D5E2E0"><span>Immeuble</span><span>Alertes</span><span>Mesures des capteurs</span><span>Feuille de route</span></div>${BLD.map(b=>`<div class="rowg" style="${g}"><b>Immeuble ${b.id}</b><span>${yn(b,'Alertes')}</span><span>${yn(b,'Mesures')}</span><span>${yn(b,'Feuille de route')}</span></div>`).join('')}</div></section>
+  <div style="background:#EAF3F1;border-radius:16px;padding:14px 20px;font-size:14px;line-height:1.45">Règle prévue au contrat : les données ne servent pas à augmenter les primes.</div>`;
+ }
+ return `<div class="ins"><aside><div style="display:flex;align-items:center;gap:10px;padding:0 8px"><div style="width:36px;height:36px;border-radius:10px;background:#fff;display:flex;align-items:center;justify-content:center">${ico('bld',20,'#0E4A47')}</div><div><b style="font-family:'Space Grotesk';font-size:18px;display:block">Sentinelle</b><span style="font-size:12px;color:#CFE6E3">Espace assureur</span></div></div>
+ <nav aria-label="Navigation principale" style="display:flex;flex-direction:column;gap:6px">${nav.map(n=>`<button data-act="iview" data-arg="${n[0]}" ${v===n[0]?'aria-current="page"':''}>${ico(n[2],20)}${n[1]}</button>`).join('')}</nav>
+ <p style="margin-top:auto;padding:0 8px;font-size:12px;line-height:1.4;color:#CFE6E3">Données d'illustration. Les champs entre crochets restent à renseigner.</p></aside>
+ <main><header><h1 style="font-size:30px;font-weight:700">${T[0]}</h1><p class="sub" style="margin-top:6px;font-size:15px">${T[1]}</p></header>${body}</main></div>`;
+}
+
+/* ---------- rendu et événements ---------- */
+const root=document.getElementById('root');
+function render(focusKey){
+ const st=document.getElementById('scr'), y=st?st.scrollTop:0;
+ root.innerHTML = S.mode==='app'?appView():insView();
+ document.getElementById('m-app').setAttribute('aria-pressed',S.mode==='app');
+ document.getElementById('m-ins').setAttribute('aria-pressed',S.mode==='ins');
+ const n=document.getElementById('scr'); if(n&&!focusKey?.reset) n.scrollTop=y;
+ if(focusKey&&focusKey.act){const el=document.querySelector(`[data-act="${focusKey.act}"][data-arg="${focusKey.arg}"]`); if(el) el.focus({preventScroll:true});}
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-act]'); if(!b) return;
+ const a=b.dataset.act, g=b.dataset.arg; let reset=false;
+ if(a==='mode'){S.mode=g;reset=true}
+ else if(a==='go'){S.screen=g;reset=true}
+ else if(a==='layer')S.layer=g;
+ else if(a==='sel')S.sel=g;
+ else if(a==='risk'){reset=S.screen!=='risks';S.risk=g;S.screen='risks'}
+ else if(a==='hz')S.hz=+g;
+ else if(a==='open')S.open=(S.open===+g?-1:+g);
+ else if(a==='share')S.share[g]=!S.share[g];
+ else if(a==='iview'){S.iview=g;reset=true}
+ else if(a==='ib')S.ib=g;
+ render(reset?{reset:true}:{act:a,arg:g});
+});
+render();
+</script>
+</body>
+</html>
